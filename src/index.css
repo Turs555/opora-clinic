@@ -1,0 +1,433 @@
+@import "tailwindcss";
+@import "./styles/fonts.css";
+
+:root {
+  --bg: #f7fafb;
+  --surface: #edf3f5;
+  --surface-deep: #e2ecef;
+  --card: #ffffff;
+  --ink: #0e1a1f;
+  --ink-2: #384a52;
+  --ink-3: #4c5e66;
+  --line: #d7e1e4;
+  --line-strong: #b6c6cb;
+  --accent: #0f5c52;
+  --accent-hover: #0a463e;
+  --accent-tint: #e6f2f0;
+  --accent-ink: #ffffff;
+  --risk: #942a1e;
+  --risk-tint: #f9ecea;
+
+  /* Damped Swiss Optical Physics: zero bounce, crisp exponential settle */
+  --ease-optical: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-variant-numeric: tabular-nums;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background: var(--bg);
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    overflow-x: clip;
+  }
+
+  button,
+  a,
+  input,
+  select {
+    font-family: inherit;
+    font-variant-numeric: inherit;
+  }
+
+  ::selection {
+    background: #d3e8e4;
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.opora-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 768px) {
+  .opora-container {
+    padding-inline: 40px;
+  }
+}
+
+/* Soft optical left pocket so obsidian ink headline reads crystal clear over full-bleed y=0 reception */
+.hero-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(247, 250, 251, 0.96) 0%,
+    rgba(247, 250, 251, 0.92) 38%,
+    rgba(247, 250, 251, 0.45) 54%,
+    rgba(247, 250, 251, 0.0) 70%
+  );
+}
+
+@media (min-width: 1024px) {
+  .hero-scrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(247, 250, 251, 0.72) 0%,
+        rgba(247, 250, 251, 0.30) 72px,
+        rgba(247, 250, 251, 0) 128px
+      ),
+      linear-gradient(
+        90deg,
+        rgba(247, 250, 251, 0.97) 0%,
+        rgba(247, 250, 251, 0.94) 30%,
+        rgba(247, 250, 251, 0.68) 41%,
+        rgba(247, 250, 251, 0.12) 53%,
+        rgba(247, 250, 251, 0) 64%
+      );
+  }
+}
+
+.opora-transition {
+  transition-property: color, background-color, border-color, opacity, transform;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-optical);
+}
+
+.opora-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  transition-property: background-color, border-color, transform;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-optical);
+}
+
+.opora-btn-primary:active {
+  transform: scale(0.975);
+}
+
+.opora-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  transition-property: background-color, border-color, transform;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-optical);
+}
+
+.opora-btn-secondary:active {
+  transform: scale(0.975);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .opora-btn-primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+  .opora-btn-secondary:hover {
+    background: var(--surface);
+    border-color: var(--ink);
+  }
+}
+
+.panel-enter {
+  animation: panelFade 260ms var(--ease-optical) both;
+}
+
+@keyframes panelFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Signature Moment 1: Damped Optical-Reticle Before/After Ceramic Arch Loupe */
+.compare-stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--surface);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.compare-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  display: block;
+}
+
+.compare-stage .compare-before-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.compare-range-input {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.compare-range-input:focus-visible + .compare-reticle-line .compare-reticle-ring {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.compare-reticle-line {
+  position: absolute;
+  inset-block: 0;
+  z-index: 15;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 0 0 1px rgba(14, 26, 31, 0.22);
+  pointer-events: none;
+}
+
+.compare-reticle-hit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+}
+
+.compare-reticle-ring {
+  position: relative;
+  display: flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(15, 92, 82, 0.72);
+  background: rgba(255, 255, 255, 0.42);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.72),
+    0 2px 10px rgba(14, 26, 31, 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition-property: transform, border-color, background-color;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease-optical);
+}
+
+.compare-reticle-ring::before,
+.compare-reticle-ring::after {
+  content: "";
+  position: absolute;
+  background: rgba(15, 92, 82, 0.65);
+}
+
+.compare-reticle-ring::before {
+  width: 1px;
+  height: 7px;
+  top: -1px;
+}
+
+.compare-reticle-ring::after {
+  width: 1px;
+  height: 7px;
+  bottom: -1px;
+}
+
+.compare-reticle-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--accent);
+}
+
+.compare-stage[data-dragging="true"] .compare-reticle-ring {
+  transform: scale(1.12);
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.56);
+}
+
+/* Signature Moment 2: Scroll-Tracked Vertical Clinical-Phase Diagnostic Rail */
+.clinical-rail-track {
+  position: relative;
+}
+
+.clinical-rail-line-bg {
+  position: absolute;
+  left: 9px;
+  top: 26px;
+  bottom: 26px;
+  width: 1px;
+  background: var(--line);
+}
+
+.clinical-rail-line-fill {
+  position: absolute;
+  left: 9px;
+  top: 26px;
+  bottom: 26px;
+  width: 1px;
+  background: var(--accent);
+  transform-origin: top center;
+  will-change: transform;
+}
+
+@supports (animation-timeline: view()) {
+  .clinical-rail-line-fill[data-scroll-driven="css"] {
+    animation: railFillGrow linear both;
+    animation-timeline: view();
+    animation-range: entry 35% exit 65%;
+  }
+}
+
+@keyframes railFillGrow {
+  from {
+    transform: scaleY(0.08);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.clinical-rail-node {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 19px;
+  height: 19px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  transition-property: border-color, background-color, transform;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease-optical);
+}
+
+.clinical-rail-node::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--line-strong);
+  transition-property: background-color, transform;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease-optical);
+}
+
+.clinical-step[data-reached="true"] .clinical-rail-node {
+  border-color: var(--accent);
+  background: var(--card);
+}
+
+.clinical-step[data-reached="true"] .clinical-rail-node::after {
+  background: var(--accent);
+}
+
+.clinical-step[aria-current="step"] .clinical-rail-node {
+  border-color: var(--accent);
+  background: var(--accent);
+  transform: scale(1.08);
+}
+
+.clinical-step[aria-current="step"] .clinical-rail-node::after {
+  background: #ffffff;
+}
+
+/* Booking contextual focus pulse */
+.booking-highlight {
+  animation: bookingHighlight 640ms var(--ease-optical) both;
+}
+
+@keyframes bookingHighlight {
+  0% {
+    background-color: var(--accent-tint);
+  }
+  100% {
+    background-color: var(--card);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .panel-enter,
+  .booking-highlight {
+    animation: none;
+  }
+  .opora-transition,
+  .opora-btn-primary,
+  .opora-btn-secondary,
+  .compare-reticle-ring,
+  .clinical-rail-node,
+  .clinical-rail-node::after {
+    transition: none;
+  }
+  .clinical-rail-line-fill[data-scroll-driven="css"] {
+    animation: none;
+    transform: scaleY(1);
+  }
+}
